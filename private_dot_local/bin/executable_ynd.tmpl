@@ -1,0 +1,99 @@
+{{- if eq .chezmoi.os "android" -}}
+#!/data/data/com.termux/files/usr/bin/fish
+{{- else -}}
+#!/usr/bin/env fish
+{{- end }}
+
+function fetch
+    curl --disable --silent --show-error --fail --compressed --max-time 25 --globoff $argv
+end
+
+function extract_state --argument-names file
+    set -l json (string replace -r '\.html$' '.json' "$file")
+    LC_ALL=C sed -n 's/.*<script>window\.__PRELOADED_STATE__ = \([^<]*\)<\/script>.*/\1/p' "$file" > "$json"
+    if not test -s "$json"
+        echo "No preloaded state: $file" >&2
+        return 1
+    end
+    rm -- "$file"
+end
+
+function fetch_pages --argument-names url directory pages
+    if test "$pages" -le 1
+        return 0
+    end
+    for page in (seq 2 "$pages")
+        printf 'url = "%s?page=%s"\noutput = "%s/%s.html"\n' "$url" "$page" "$directory" "$page"
+    end > pages.curl
+    fetch --parallel --parallel-max 6 --fail-early --config pages.curl
+    or return 1
+    for page in (seq 2 "$pages")
+        extract_state "$directory/$page.html"
+        or return 1
+    end
+end
+
+set -l url "$argv[1]"
+if string match -q 'https://approach.yahoo.co.jp/*' -- "$url"
+    set url (string match -r -- '[?&]src=([^&]+)' "$url")[2]
+    set url (string unescape --style=url -- "$url")
+end
+set -l id (string match -r -- '^https://news\.yahoo\.co\.jp/articles/([a-f0-9]{40})([/?#].*)?$' "$url")[2]
+if test -z "$id"
+    echo 'Usage: ynd <Yahoo News article or share URL>' >&2
+    exit 1
+end
+set -l base "https://news.yahoo.co.jp/articles/$id"
+
+if string match -q '/data/data/com.termux/*' -- "$PREFIX"
+    set downloads "$HOME/storage/downloads"
+else if test (uname) = Darwin
+    set downloads "$HOME/Downloads"
+else
+    set downloads (xdg-user-dir DOWNLOAD)
+    or exit 1
+end
+if not test -d "$downloads"
+    echo "Downloads directory unavailable: $downloads" >&2
+    exit 1
+end
+set -l destination "$downloads/ynd"
+mkdir -p -- "$destination"; or exit 1
+
+set -l work (mktemp -d); or exit 1
+function cleanup --on-event fish_exit --inherit-variable work
+    rm -rf -- "$work"
+end
+cd "$work"; or exit 1
+mkdir article comments replies; or exit 1
+set -l stamp (date +%Y%m%d-%H%M%S)
+
+fetch --output article/1.html "$base"; or exit 1
+extract_state article/1.html; or exit 1
+set -l title (jq -er '.articleDetail.headline | gsub("[[:cntrl:]<>:\"/|?*]"; "_") | split([92] | implode) | join("_") | .[:32] | sub("[ .]+$"; "")' article/1.json); or exit 1
+set -l pages (jq -er '.articleDetail.maxPage | numbers' article/1.json); or exit 1
+echo "Article pages: $pages"
+fetch_pages "$base" article "$pages"; or exit 1
+
+if jq -e '.articleDetail.isCommentVisible != false' article/1.json >/dev/null
+    fetch --cookie-jar cookies --output comments/1.html "$base/comments"; or exit 1
+    extract_state comments/1.html; or exit 1
+    set -l count (jq -er '.commentFull.parentOnlyCommentTotalCount | numbers' comments/1.json); or exit 1
+    set -l pages (math "min(3, ceil($count / 10))")
+    echo "Parent comments reported: $count; collecting up to $pages pages (max 3)"
+    fetch_pages "$base/comments" comments "$pages"; or exit 1
+
+    jq -sr '[.[].commentFull.userCommentList[]] | unique_by(.commentId)[] | select(.reply.totalResults > 0) | . as $c | range(1; $c.reply.totalResults + 1; 100) as $start | "url = \"https://news.yahoo.co.jp/api/comment/properties/\($c.propertyId)/articles/\($c.commentArticleId)/comments/\($c.commentId)/reply?start=\($start)&results=100&sort=recommendation\"\noutput = \"replies/\($c.commentId)/\($start).json\""' comments/*.json > replies.curl
+    or exit 1
+    if test -s replies.curl
+        set -l token (jq -er '.userToken' comments/1.json); or exit 1
+        echo "Reply requests: "(grep -c '^url = ' replies.curl)
+        fetch --cookie cookies --header "UserToken: $token" --create-dirs --parallel --parallel-max 6 --fail-early --config replies.curl
+        or exit 1
+    end
+end
+
+printf 'URL: %s\nStarted: %s\nFinished: %s\nComment scope: first 3 recommended pages, all replies to collected comments\n' "$base" "$stamp" (date +%Y%m%d-%H%M%S) > source.txt
+set -l archive "$destination/"$title"_"$stamp"_"(string sub --length 8 "$id")".tar.gz"
+tar -czf "$archive" article comments replies source.txt; or exit 1
+ls -lh -- "$archive"
