@@ -89,12 +89,6 @@ function agent-send
         command rm -- "$file"; or return 1
         echo 'Local cleanup: PASS' >&2
     end
-    for clipboard in clip.exe wl-copy termux-clipboard-set
-        if type -q $clipboard
-            printf '%s\n' "$receipt" | $clipboard; and return 0
-        end
-    end
-    echo 'Clipboard unavailable; copy the receipt above.' >&2
     return 0
 end
 
