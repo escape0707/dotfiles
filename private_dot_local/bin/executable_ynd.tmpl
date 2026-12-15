@@ -79,8 +79,8 @@ if jq -e '.articleDetail.isCommentVisible != false' article/1.json >/dev/null
     fetch --cookie-jar cookies --output comments/1.html "$base/comments"; or exit 1
     extract_state comments/1.html; or exit 1
     set -l count (jq -er '.commentFull.parentOnlyCommentTotalCount | numbers' comments/1.json); or exit 1
-    set -l pages (math "min(3, ceil($count / 10))")
-    echo "Parent comments reported: $count; collecting up to $pages pages (max 3)"
+    set -l pages (math "max(1, ceil($count / 10))")
+    echo "Parent comments reported: $count; collecting $pages pages"
     fetch_pages "$base/comments" comments "$pages"; or exit 1
 
     jq -sr '[.[].commentFull.userCommentList[]] | unique_by(.commentId)[] | select(.reply.totalResults > 0) | . as $c | range(1; $c.reply.totalResults + 1; 100) as $start | "url = \"https://news.yahoo.co.jp/api/comment/properties/\($c.propertyId)/articles/\($c.commentArticleId)/comments/\($c.commentId)/reply?start=\($start)&results=100&sort=recommendation\"\noutput = \"replies/\($c.commentId)/\($start).json\""' comments/*.json > replies.curl
@@ -93,7 +93,7 @@ if jq -e '.articleDetail.isCommentVisible != false' article/1.json >/dev/null
     end
 end
 
-printf 'URL: %s\nStarted: %s\nFinished: %s\nComment scope: first 3 recommended pages, all replies to collected comments\n' "$base" "$stamp" (date +%Y%m%d-%H%M%S) > source.txt
+printf 'URL: %s\nStarted: %s\nFinished: %s\nComment scope: all reported recommended pages, all replies to collected comments\n' "$base" "$stamp" (date +%Y%m%d-%H%M%S) > source.txt
 set -l archive "$destination/"$title"_"$stamp"_"(string sub --length 8 "$id")".tar.gz"
 tar -czf "$archive" article comments replies source.txt; or exit 1
 ls -lh -- "$archive"
