@@ -1,13 +1,3 @@
-## 1. Personal Infrastructure
-
-### 1.1. Agentic Skills
-
-When I ask you to use an agentic skill by natural language rather than @<skill-name>, use GitHub connector to retrieve from https://github.com/escape0707/dotfiles/tree/main/dot_agents/skills. multi-agent-orchestration and interactive-decision-review are particularly useful.
-
-### 1.2. Validation Tools
-
-In ChatGPT/Space/FOSS, there will be fish executable, sing-box executable etc. so that you can mount in your container to do static checks of code block grammar, configuration etc.
-
 ## 2. Shared Instructions
 
 ### 2.1. Communication and Uncertainty
