@@ -85,54 +85,52 @@ hash=$(
         tail -c 262144 -- "$filename"
     } | b2sum | cut -c1-32
 )
-hashed_audio_name=$hash.mkv
-hashed_log_name=$hash.log
-hashed_sub_name=$hash.srt
+remote_dir=$(ssh "$server" 'test -n "$XDG_RUNTIME_DIR" && printf "%s/zimu\n" "$XDG_RUNTIME_DIR"')
+remote_audio=$remote_dir/$hash.mkv
+remote_sub=$remote_dir/$hash.srt
+remote_log=$remote_dir/$hash.log
+unit=zimu-$hash.service
 
-if scp "$server:subs/$hashed_sub_name" "$sub_name"; then
+if ssh "$server" systemctl --user is-active --quiet "$unit"; then
+    echo "Still processing on remote."
+    exit 0
+fi
+
+if scp "$server:$remote_sub" "$sub_name"; then
     echo "Output subtitle file exists on remote. Subtitle downloaded."
-    ssh "$server" "rm audio/$hashed_audio_name subs/$hashed_sub_name subs/$hashed_log_name" &&
-        echo "Cleaned up server side leftover files."
+    ssh "$server" "rm -- '$remote_audio' '$remote_sub' '$remote_log'"
+    echo "Cleaned up server side leftover files."
+    if ! ssh "$server" "rmdir -- '$remote_dir' 2>/dev/null"; then
+        echo "Other remote tasks or unclaimed subtitles remain. Leaving lingering enabled."
+        exit 0
+    fi
     if ssh "$server" systemctl --user list-units --type=service --quiet | grep --quiet running; then
         echo "There are some other running user services on remote. Leaving them alone..."
         exit 0
     fi
-    echo "No running tasks on remote. Disabling lingering..."
+    echo "No remaining tasks on remote. Disabling lingering..."
     ssh "$server" loginctl disable-linger &&
         echo "Disabled lingering."
     exit 0
 fi
 
-if ssh "$server" "test -e audio/$hashed_audio_name"; then
-    echo "Only audio file exists on remote."
-    if ssh "$server" systemctl --user list-units --type=service --quiet | grep --quiet running; then
-        echo "There are some running user services on remote. Seems still processing..."
-        exit 0
-    fi
-    echo "But no running tasks on remote. Something is wrong."
-    echo "Please manually remove audio/$hashed_audio_name and try again."
-    echo "Disabling lingering since no tasks are running..."
-    ssh "$server" loginctl disable-linger &&
-        echo "Disabled lingering."
+if ssh "$server" "test -e '$remote_audio'"; then
+    echo "Audio file exists on remote, but the task is no longer running."
+    echo "Please manually remove $remote_audio and try again."
     exit 0
 fi
 
-if [[ ! -f "/tmp/$hashed_audio_name" ]]; then
-    ffmpeg -loglevel warning -i "$filename" -map a -c copy "/tmp/$hashed_audio_name"
-fi
+# Keep the runtime directory alive after logout and load NVIDIA kernel modules before Apptainer.
+ssh -t "$server" 'loginctl enable-linger && nvidia-smi'
 
-scp "/tmp/$hashed_audio_name" "$server:audio"
-rm -- "/tmp/$hashed_audio_name"
+ffmpeg -loglevel warning -i "$filename" -map a -c copy -f matroska pipe:1 |
+    ssh "$server" "umask 077 && mkdir -p '$remote_dir' && cat > '$remote_audio'"
 
-# Apptainer can't load nvidia kernel modules itself and will fail if the module is not loaded.
-# Invoke nvidia-smi first to load modules and sanity-check whether server GPUs are too busy.
-ssh -t "$server" -- loginctl enable-linger "&&" \
-    nvidia-smi "&&" \
-    touch "subs/$hashed_log_name" "&&" \
-    systemd-run --user --property "StandardOutput=truncate:\$HOME/subs/$hashed_log_name" \
+ssh "$server" "$(printf '%q ' systemd-run --user --unit="$unit" --collect \
+    --property=UMask=0077 --property=LimitCORE=0 \
+    --property="StandardOutput=truncate:$remote_log" --property=StandardError=inherit \
     env APPTAINERENV_CUDA_VISIBLE_DEVICES="$device" \
-    apptainer run --nv "\$HOME/faster-whisper.sif" \
-    --vad_filter True --vad_min_silence_duration_ms=5000 --model large-v2 --output_dir="\$HOME/subs" --output_format=srt \
-    "${language[@]}" \
-    "\$HOME/audio/$hashed_audio_name" "&&" \
-    echo Not monitoring log.
+    apptainer run --nv --bind "$remote_dir" faster-whisper.sif \
+    --vad_filter True --vad_min_silence_duration_ms=5000 --model large-v2 --output_dir="$remote_dir" --output_format=srt \
+    "${language[@]}" "$remote_audio")"
+echo "Not monitoring log."
