@@ -101,7 +101,7 @@ if scp "$server:$remote_sub" "$sub_name"; then
     ssh "$server" "rm -- '$remote_audio' '$remote_sub' '$remote_log'"
     echo "Cleaned up server side leftover files."
     if ! ssh "$server" "rmdir -- '$remote_dir' 2>/dev/null"; then
-        echo "Other remote tasks or unclaimed subtitles remain. Leaving lingering enabled."
+        echo "Other transcription tasks or unclaimed subtitles remain. Leaving linger enabled."
         exit 0
     fi
     if ssh "$server" systemctl --user list-units --type=service --quiet | grep --quiet running; then
