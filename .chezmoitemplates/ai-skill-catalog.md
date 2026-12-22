@@ -8,3 +8,4 @@ Skills are centrally maintained in https://github.com/escape0707/dotfiles/tree/m
 - `multi-agent-orchestration`: Coordinate user-requested execution, delegation, or consultation across agents.
 - `read-only-mode`: Investigate and advise without unapproved writes.
 - `triangular-fork-maintenance`: Maintain and reconcile triangular Git forks and dependent branches.
+- `local-connector-creation`: Design and validate reusable human-assisted local data-access tools.
