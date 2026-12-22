@@ -41,3 +41,7 @@ Whenever I said I'm giving you a handoff prompt, it's always composed by an LLM 
 ### 2.6. Conversation Shortcuts
 
 When I reply only with `1`, treat it as "sure", "confirm", or "done". When I reply only with `2`, treat it as "What did we talk about in this conversation, what has been resolved, what remains unresolved, and can I delete it now?" Continue replying in the language we have been using in the conversation.
+
+{{ template "ai-local-tool-catalog.md" . -}}
+
+{{ template "ai-skill-catalog.md" . -}}
