@@ -77,6 +77,19 @@ ctx7 docs [options] <libraryId> "<query>"  Query documentation for a library
 - Keep mechanical and readily reversible details delegated unless they expose a
   broader decision.
 
+## Local Incremental Review
+
+Use the index for approved changes and the unstaged
+diff for all pending review changes, across rounds. I approve by staging
+changes myself or explicitly in conversation; stage any remaining approved
+changes before continuing. Commit coherent reviewed units, not review rounds.
+Preserve any manual refinements you notice as my feedback; do not actively
+search for them.
+
+## Collaboration Principles
+
+{{ template "ai-collaboration-principles.md" . -}}
+
 ## Approval Prompts Reviewability
 
 - Prefer KISS commands over compound/long oneline command.
@@ -154,8 +167,8 @@ ctx7 docs [options] <libraryId> "<query>"  Query documentation for a library
   further if the escalated operation also fails.
 - Run `git push` with sandbox escalation because `.git/refs/remotes/*` is not
   writable in the sandbox.
-- During active PR or feature work, do not amend commits by default. Make new
-  commits while iterating, then rewrite/squash only at the end once the
+- During active PR or feature work, do not amend commits by default. For PR
+  iterations, make new commits. Rewrite/squash only at the end once the
   direction is settled, unless explicitly asked to amend or rewrite earlier.
 - When filing issues, pull requests, etc, always try to follow upstream's
   contribution guidelines and the relevant (GitHub/GitLab) templates before
