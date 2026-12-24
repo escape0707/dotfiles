@@ -6,7 +6,7 @@ function ro --description 'Run a command in a read-only filesystem sandbox'
 
     switch (uname -s)
         case Linux
-            command bwrap --ro-bind / / --dev /dev $argv
+            command bwrap --ro-bind / / --dev /dev --tmpfs /tmp $argv
         case Darwin
             command sandbox-exec -p '(version 1)(allow default)(deny file-write*)(allow file-write* (literal "/dev/null"))' $argv
         case '*'
