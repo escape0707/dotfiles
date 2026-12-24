@@ -33,7 +33,7 @@ the investigator. The agent owns data retrieval design and analysis.
   files. A new connector need not implement its own transfer mechanism.
 - Reusable tools are maintained and distributed through the user's chezmoi
   dotfiles. Keep their agent-facing interface discoverable in
-  `.chezmoitemplates/ai-local-tool-catalog.md`: invocation, purpose, output,
+  `.chezmoitemplates/ai-on-demand-instructions.md`: invocation, purpose, output,
   prerequisites, and significant side effects.
 - The result must be a reliable, reviewable interface with understood side
   effects and clear validation limits.

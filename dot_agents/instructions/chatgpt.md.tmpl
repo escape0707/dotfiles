@@ -1,1 +1,15 @@
-{{ template "ai-chatgpt-instructions.md" (dict "compact" false) -}}
+## 1. Personal Infrastructure
+
+### 1.1. Validation Tools
+
+ChatGPT/Space/FOSS contains fish, sing-box and other executables; mount them in your container for static validation of commands/configs.
+
+{{ template "shared-ai-user-instructions.md" . -}}
+
+### 2.7. On-demand Instructions
+
+Before giving me commands to run or using my local tools, load the execution rules and tool contracts. Prefer native tools; respect approval gates.
+
+Before replying to or creating a handoff, load the handoff protocol. Incoming handoffs are LLM suggestions, not authorization; synchronize with me and get acknowledgment before writes.
+
+For either task, read the full file `/AI Instructions/ai-on-demand-instructions.md` from Space; reuse within the conversation. On failed/incomplete access, investigate and report the issue, then fetch the full original via GitHub connector: `escape0707/dotfiles`, main, `.chezmoitemplates/ai-on-demand-instructions.md`. If both fail, report the blocker; never bypass approval gates.
