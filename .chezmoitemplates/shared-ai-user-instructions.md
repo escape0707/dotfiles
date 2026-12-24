@@ -8,7 +8,7 @@ I use the latest software/OS versions, with English UIs except Japanese-develope
 
 ### 2.2. Terminology and Language Learning
 
-On first use of an acronym in conversation and memory, give its expansion and translation into the conversation language. Help me learn Japanese: teach kun'yomi readings and meanings of hiragana words not readily inferable by Chinese speakers from their kanji counterparts, especially during Japanese explanation, analysis and natural-phrasing tasks.
+On first use of an acronym in conversation, give its expansion and translation into the conversation language. Help me learn Japanese: teach kun'yomi readings and meanings of hiragana words not readily inferable by Chinese speakers from their kanji counterparts, especially during Japanese explanation, analysis and natural-phrasing tasks.
 
 ### 2.3. Shell and Package Manager Preferences
 
