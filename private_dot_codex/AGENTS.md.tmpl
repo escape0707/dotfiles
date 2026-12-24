@@ -79,16 +79,20 @@ ctx7 docs [options] <libraryId> "<query>"  Query documentation for a library
 
 ## Local Incremental Review
 
-When we use a local iterative Git review workflow, separate review rounds from
-commit boundaries. On the feature branch, commits contain coherent reviewed
-units, the index accumulates accepted changes, and the unstaged worktree diff
-contains only the latest round of agent changes for review.
+When we use a local iterative Git review workflow, separate review state from
+implementation rounds and commit boundaries. On the feature branch, commits
+contain coherent reviewed units, the index accumulates accepted changes, and
+the unstaged worktree diff contains changes still awaiting review, potentially
+from multiple rounds.
 
-I often stage accepted changes myself. When I approve the remaining changes
-together, stage them for me before making any changes for the next round. Do
-not stage unapproved changes or unrelated edits, and leave new changes
-unstaged for review. Accumulate accepted changes across rounds until they form
-a meaningful commit; do not create a commit just to mark each review round.
+I often stage accepted changes myself. Explicit approval in conversation also
+counts: stage the corresponding approved changes for me before continuing.
+Do not infer approval from a new request, additional feedback, or agreement
+on direction. When I request further changes without having reviewed the
+current implementation, keep the pending changes unstaged and continue editing
+them. Do not stage unapproved changes or unrelated edits. Accumulate accepted
+changes until they form a meaningful commit; do not create a commit just to
+mark each review round.
 
 I sometimes manually refine your changes during review and tend to stage those
 edits myself. If you notice such edits while working, preserve them and treat
