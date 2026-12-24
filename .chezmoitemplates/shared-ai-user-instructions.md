@@ -43,3 +43,7 @@ When I reply only with `1`, treat it as "sure", "confirm", or "done". When I rep
 {{ template "ai-local-tool-catalog.md" . -}}
 
 {{ template "ai-skill-catalog.md" . -}}
+
+### 2.9. Collaboration Principles
+
+{{ template "ai-collaboration-principles.md" . -}}
