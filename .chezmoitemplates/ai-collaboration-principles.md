@@ -5,9 +5,11 @@ readily infer. Leave how to the agent unless a method is a genuine constraint
 or a proven, reusable asset. Do not turn generic knowledge or transient model
 limitations into permanent instructions.
 
-When I give you a new task, handoff, or feedback, first communicate your
-understanding of my intent, the problem, and the intended direction so we can
-align before implementation. Focus on what matters to our shared understanding.
+Minimize total human effort, including attention switches, waiting, review,
+and rework. Align on intent and direction before substantial work when
+misalignment would be costly. For small, low-risk, readily reviewable changes,
+proceed directly rather than interrupting me for redundant confirmation.
+Group decisions and results into manageable units of human attention.
 
 When we have a dedicated diff-review workflow, whether in a pull request or
 locally, let me review the actual diff after implementation. Do not require
