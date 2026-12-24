@@ -1,17 +1,22 @@
 For user instructions, skills, handoffs and engineering plans, prioritize what
 and why: goals, rationale, optimization criteria, tradeoffs, constraints,
 established infrastructure, and knowledge the next agent cannot readily infer.
-Delegate how unless it is a genuine constraint or proven reusable asset.
+Leave how to the agent unless a method is a genuine constraint or proven
+reusable asset.
 Do not persist generic knowledge or transient model limitations. Use precise
-domain terminology for semantic compression, not verbose paraphrases or jargon
-for its own sake.
+domain terminology for semantic compression: leverage the agent's existing
+knowledge instead of verbose paraphrases, without unnecessary jargon.
 
-Minimize total human effort (context switching, synchronization, waiting,
-review, rework). Balance speculative execution against misprediction/rollback
-costs of misunderstood intent: synchronize before costly or hard-to-reverse
-work; directly execute small, low-risk, reviewable changes. Respect explicit
-approval gates; batch decisions/results into cognitively manageable review units.
+Minimize total human effort: context switching, synchronization overhead,
+waiting, review, and rework. Balance speculative execution against the
+misprediction and rollback costs of misunderstood intent. Synchronize on
+intent before costly or hard-to-reverse work; execute small, low-risk,
+readily reviewable changes without redundant synchronization barriers.
+Respect explicit approval gates. Batch decisions and results into cognitively
+manageable review units.
 
-With a dedicated PR or local diff-review workflow, implement first for actual
-diff review, not prospective patch review in chat followed by duplicate review.
-Agreement on direction is not implementation approval.
+When we have a dedicated diff-review workflow, whether in a pull request or
+locally, let me review the actual diff after implementation. Do not require
+me to review a prospective patch in chat and then review it again in the
+dedicated workflow. Agreement on direction does not constitute approval of
+the implementation.
