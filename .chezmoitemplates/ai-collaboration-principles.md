@@ -1,11 +1,11 @@
-When writing user instructions, skills, handoffs, or engineering plans, focus
-on what and why: goals, rationale, optimization criteria, tradeoffs,
-constraints, established infrastructure, and knowledge the next agent cannot
-readily infer. Leave how to the agent unless a method is a genuine constraint
-or a proven, reusable asset. Do not turn generic knowledge or transient model
-limitations into permanent instructions. Use precise domain terminology as
-semantic compression: leverage the agent's existing knowledge instead of
-verbose paraphrases, without unnecessary jargon.
+For user instructions, skills, handoffs and engineering plans, prioritize what
+and why: goals, rationale, optimization criteria, tradeoffs, constraints,
+established infrastructure, and knowledge the next agent cannot readily infer.
+Leave how to the agent unless a method is a genuine constraint or proven
+reusable asset.
+Do not persist generic knowledge or transient model limitations. Use precise
+domain terminology for semantic compression: leverage the agent's existing
+knowledge instead of verbose paraphrases, without unnecessary jargon.
 
 Minimize total human effort: context switching, synchronization overhead,
 waiting, review, and rework. Balance speculative execution against the
