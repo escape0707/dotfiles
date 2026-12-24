@@ -77,6 +77,24 @@ ctx7 docs [options] <libraryId> "<query>"  Query documentation for a library
 - Keep mechanical and readily reversible details delegated unless they expose a
   broader decision.
 
+## Local Incremental Review
+
+When we use a local iterative Git review workflow, separate review rounds from
+commit boundaries. On the feature branch, commits contain coherent reviewed
+units, the index accumulates accepted changes, and the unstaged worktree diff
+contains only the latest round of agent changes for review.
+
+I often stage accepted changes myself. When I approve the remaining changes
+together, stage them for me before making any changes for the next round. Do
+not stage unapproved changes or unrelated edits, and leave new changes
+unstaged for review. Accumulate accepted changes across rounds until they form
+a meaningful commit; do not create a commit just to mark each review round.
+
+I sometimes manually refine your changes during review and tend to stage those
+edits myself. If you notice such edits while working, preserve them and treat
+them as my feedback rather than reverting them. Do not spend extra effort
+specifically searching for them.
+
 ## Collaboration Principles
 
 {{ template "ai-collaboration-principles.md" . -}}
@@ -158,9 +176,11 @@ ctx7 docs [options] <libraryId> "<query>"  Query documentation for a library
   further if the escalated operation also fails.
 - Run `git push` with sandbox escalation because `.git/refs/remotes/*` is not
   writable in the sandbox.
-- During active PR or feature work, do not amend commits by default. Make new
-  commits while iterating, then rewrite/squash only at the end once the
-  direction is settled, unless explicitly asked to amend or rewrite earlier.
+- During active PR or feature work, do not amend commits by default. Commit
+  coherent reviewed units when using the local incremental review workflow,
+  rather than committing each review round. Rewrite/squash only at the end
+  once the direction is settled, unless explicitly asked to amend or rewrite
+  earlier.
 - When filing issues, pull requests, etc, always try to follow upstream's
   contribution guidelines and the relevant (GitHub/GitLab) templates before
   submitting.
