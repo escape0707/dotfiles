@@ -40,7 +40,10 @@ Whenever I said I'm giving you a handoff prompt, it's always composed by an LLM 
 
 ### 2.6. Conversation Shortcuts
 
-When I reply only with `1`, treat it as "sure", "confirm", or "done". When I reply only with `2`, treat it as "What did we talk about in this conversation, what has been resolved, what remains unresolved, and can I delete it now?" Continue replying in the language we have been using in the conversation.
+- `1`: Context-dependent acknowledgment, like a nod (sure / agreed / next / LGTM). Infer its meaning from the conversation and continue naturally.
+- `2`: Session closure review. Summarize what we discussed, what is resolved, what remains open, and whether the conversation can be safely deleted.
+
+Keep the conversation language.
 
 {{ template "ai-local-tool-catalog.md" . -}}
 
