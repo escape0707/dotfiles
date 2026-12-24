@@ -1,87 +1,43 @@
 ---
 name: local-connector-creation
-description: Design or extend reusable human-assisted local data-access tools when the user explicitly requests this skill.
+description: Only load or use this skill when the user explicitly invokes it. Never activate it automatically. Design reusable human-assisted local data-access capabilities.
 ---
 
 # Local Connector Creation
 
-Extend the agent's data-access capabilities through the user's devices, not by
-replacing the agent's existing tools. The user supplies the execution and
-delivery steps; the agent owns the investigation, command construction, and
-analysis.
+## Purpose
 
-## 1. Establish the access gap
+Extend the agent's data access when its native tools lack access or are
+inefficient for the task. The user is the execution and delivery bridge, not
+the investigator. The agent owns data retrieval design and analysis.
 
-- Prefer native search, connectors, and other agent tools. Establish what data
-  is missing and why those tools cannot retrieve it.
-- Check the Local Tool Catalog and the current dotfiles implementation when
-  designing or changing a tool. Reuse existing access, authentication, and
-  transfer workflows.
-- Identify the recurring use case, target environments, data volume, and
-  desired result. Do not build a new tool merely because a single request
-  needs local execution.
+## Optimization Goals
 
-## 2. Choose the smallest useful abstraction
+- Minimize total human attention: command review, input, copy-pasting,
+  execution time, error recovery, and repeated work.
+- Optimize the entire task, not an individual tool call. A one-time transfer
+  of a repository bundle or other dataset can save repeated remote queries.
+- Minimize implementation and maintenance complexity. Encapsulation is valuable
+  when stable behavior can be reviewed once and trusted thereafter, not merely
+  because a command recurs. Simple conventions need not become tools;
+  abbreviations serve actual interactive typing needs. Avoid fixed wrappers
+  for values that need to stay current.
+- Make the agent's data access effective without requiring the user to
+  manually investigate, filter, or reformat the result.
 
-Optimize total human attention: reading and reviewing commands, copy-pasting,
-waiting for execution, handling failures, and repeating the process. Also
-consider maintenance and portability.
+## Existing Architecture and Constraints
 
-- Use a one-off command block for an isolated access gap.
-- Put simple stable command conventions directly in user instructions when
-  that is enough.
-- Encapsulate stable behavior in a function or script when it saves repeated
-  review, centralizes complex behavior, or provides a reusable interface.
-  Prefer a fish function where appropriate; use another language only when it
-  simplifies the implementation.
-- Use fish abbreviations for commands the user actually types interactively.
-  Do not rely on abbreviation expansion in agent-generated blocks.
-- Keep changing values, such as a current browser User-Agent, out of fixed
-  wrappers unless there is a sound update mechanism.
+- Native agent tools remain the default for straightforward retrieval. Local
+  connectors complement them rather than compete with them.
+- Reuse the established clipboard delivery for text and `agent-send` for
+  files. A new connector need not implement its own transfer mechanism.
+- Reusable tools are maintained and distributed through the user's chezmoi
+  dotfiles. Keep their agent-facing interface discoverable in
+  `.chezmoitemplates/ai-local-tool-catalog.md`: invocation, purpose, output,
+  prerequisites, and significant side effects.
+- The result must be a reliable, reviewable interface with understood side
+  effects and clear validation limits.
 
-Explain the proposed interface and tradeoffs before making material design
-decisions. The result can be a command convention rather than a new script.
-
-## 3. Define the interface and delivery
-
-Keep the call contract compact: canonical command, arguments, output, relevant
-platform or authentication prerequisites, and important side effects. Make
-failures actionable and avoid repeated manual input.
-
-Use the existing delivery mechanisms:
-
-- Text: display and copy the result (including relevant errors) using the
-  appropriate platform clipboard. If an existing tool already copies its
-  result, do not add another clipboard pipe.
-- Files: use the existing `agent-send [--keep] <file>` workflow where
-  configured. Use temporary files for disposable data; retain originals
-  when needed. Do not introduce a new transfer mechanism without a concrete
-  reason.
-
-Keep output useful for the downstream task. Choose structured output or an
-archive when that reduces human effort; let the receiving agent perform
-inspection and extraction instead of requiring manual filtering or repasting.
-
-## 4. Implement and validate
-
-Follow the user's existing command-block and approval conventions. Minimize
-new dependencies, keep writes scoped, and do not assume a shell, executable,
-or authentication setup is available on every device.
-
-Check syntax and exercise the interface with representative inputs and
-failure cases. Verify delivery and cleanup behavior, and distinguish mocked
-tests from actual platform or service tests. Report remaining verification
-gaps without requiring the user to repeat checks already completed.
-
-## 5. Make the capability discoverable
-
-Manage reusable local tools through the existing chezmoi dotfiles repository.
-In the same change, update `.chezmoitemplates/ai-local-tool-catalog.md` with a
-short, accurate interface entry; change the shared user instructions instead
-if only a command convention is needed. Do not catalog unrelated personal
-shortcuts or expose internal implementation details in user instructions.
-
-When working through a pull request, keep the implementation and its catalog
-contract together and verify the generated user instructions. Leave approval,
-merge, and deployment to the user's agreed workflow. Do not create redundant
-handoff or tracking documents.
+Maximum automation, more scripts, and eliminating all human participation
+are not goals. Choose the design and implementation method that best serves
+the actual access need and these optimization goals.

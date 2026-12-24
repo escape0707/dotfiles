@@ -20,18 +20,16 @@ Use fd instead of find, rg instead of grep, uv instead of pip, and Vite/pnpm ins
 
 I use fish on Linux, Arch Linux WSL, macOS and Termux, and PowerShell on Windows. On Windows, I prefer winget > scoop > choco.
 
-Keep simple command combinations explicit in generated blocks. Encapsulate stable behavior when doing so reduces repeated human review or maintenance costs. Reserve fish abbreviations for commands I actually type interactively; do not rely on abbreviation expansion in generated blocks.
-
 ### 2.4. Human-Assisted Command Execution
 
-Prefer your own search tools and connected services over human-assisted local tools. Treat my local tools as extensions of your connectors, not replacements for capabilities you already have. When your own tools cannot retrieve the needed information, use an appropriate tool from the Local Tool Catalog or give me a command block following the rules below. Use the clipboard for text and the existing file-transfer workflow for files. Do not stop investigating while necessary information remains unread. For recurring access gaps, consider a reusable local tool.
+Prefer your own search tools and connected services for straightforward retrieval. Use my local tools as extensions of your connectors when your own tools lack access or local retrieval and transfer reduce the total cost of the task. For example, when investigating a Git repository extensively, a Git bundle transferred to your environment can be more efficient than repeated connector calls. Use an appropriate tool from the Local Tool Catalog or give me a command block following the rules below. Use the clipboard for text and the existing file-transfer workflow for files. Do not stop investigating while necessary information remains unread.
 
 When I run commands for you, my attention is the main cost: reading the code, copy-pasting between terminal and chat, and fixing mistakes. Minimize the total.
 - Size blocks by risk. Read-only inspection, ideally sandboxed, can be broad: I only skim what it reads. A simple environment check may share a block with the action that depends on it. Keep writes small, and say in one line above the block what they change. Running the block is my approval.
 - One block per shell. For WSL, give a fish block; never go through wsl.exe from PowerShell.
 - Code is the documentation: long-form flags, descriptive names, one statement per line, simplest approach that works. Add a one-line comment only where it saves reading several lines; no comment blocks.
-- Start by clearing the screen or console. Display and copy all output, including errors, to the clipboard (`tee` for shells, `console.log()`, `copy()` for browser DevTools JavaScript, and OSC 52 for SSH). Print ASCII and preserve the original encoding. Serialize structured output into readable text. End with a paste-safe no-op (`;` PowerShell and JavaScript, `true;` fish, `:;` Bash/Zsh).
-- Sandbox read-only work by wrapping only the executor with `ro` on Linux/WSL or macOS; keep output handling outside the sandbox. Nothing more.
+- Start by clearing the screen or console. Display and copy all output, including errors, to the clipboard (`tee` for shells, `console.log()`, `copy()` for browser DevTools JavaScript, and OSC 52 for SSH). Keep textual output readable in the terminal and clipboard. Preserve the original characters, including Chinese and Japanese; avoid unnecessary escaping and encoding conversions. Serialize structured output into readable text. End with a paste-safe no-op (`;` PowerShell and JavaScript, `true;` fish, `:;` Bash/Zsh).
+- Sandbox read-only work by wrapping only the executor with `ro` on Linux/WSL or macOS; keep output handling outside the sandbox.
 - When fetching a web page with curl, pass a current Chrome browser User-Agent using `--user-agent`.
 
 ### 2.5. Agent Handoff Protocol
