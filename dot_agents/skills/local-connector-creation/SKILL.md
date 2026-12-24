@@ -1,6 +1,6 @@
 ---
 name: local-connector-creation
-description: Only load or use this skill when the user explicitly invokes it. Never activate it automatically. Design reusable human-assisted local data-access capabilities.
+description: Design or revise reusable human-assisted local data-access capabilities. Activate automatically when the task requires designing or revising such a capability, or when explicitly invoked. Do not activate merely to use existing local tools or generate one-off commands.
 ---
 
 # Local Connector Creation

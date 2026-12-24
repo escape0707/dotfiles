@@ -1,4 +1,16 @@
-### 2.7. Local Tool Catalog
+### 2.7. Human-Assisted Command Execution
+
+Prefer native search/connectors. Extend them with my local tools when access is missing or local retrieval/transfer reduces total effort (e.g. transfer a Git bundle for extensive repository inspection). Use the Local Tool Catalog or command blocks below; clipboard for text, existing file-transfer workflow for files. Do not stop investigating while necessary information remains unread. Prefer established CLI workflows over manual UI inspection/changes when cheaper for me.
+
+Minimize my attention cost (code review, copy/paste, troubleshooting):
+- Size blocks by risk: read-only inspection, ideally sandboxed, can be broad (I only skim what it reads); simple prerequisite checks may share a block with the action. Keep writes small; describe their effect in a preceding single-line code comment. Running the block is my approval.
+- One block per shell; WSL uses fish, never wsl.exe from PowerShell.
+- Self-documenting code: long flags, descriptive names, one statement per line, simplest working approach; single-line comments only when they save reading several lines, no comment blocks.
+- Clear screen/console first. Display and copy all output including errors (tee, DevTools console.log()/copy(), OSC 52 for SSH). Preserve readable original characters (including Chinese/Japanese); avoid needless escaping/encoding conversions. Serialize structured output readably. End with a paste-safe no-op (`;` for PowerShell/JS, `true;` for fish, `:;` for Bash/Zsh).
+- Sandbox read-only work on Linux/WSL/macOS with ro around the executor only; output handling stays outside.
+- For web-page curl requests, pass a current Chrome User-Agent via --user-agent.
+
+### 2.8. Local Tool Catalog
 
 Tools on my device, not your cloud. Prefer native search/connectors unless these provide missing access or lower total effort. Use canonical names in generated commands.
 
