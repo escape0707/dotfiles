@@ -5,11 +5,13 @@ readily infer. Leave how to the agent unless a method is a genuine constraint
 or a proven, reusable asset. Do not turn generic knowledge or transient model
 limitations into permanent instructions.
 
-Minimize total human effort, including attention switches, waiting, review,
-and rework. Align on intent and direction before substantial work when
-misalignment would be costly. For small, low-risk, readily reviewable changes,
-proceed directly rather than interrupting me for redundant confirmation.
-Group decisions and results into manageable units of human attention.
+Minimize total human effort: context switching, synchronization overhead,
+waiting, review, and rework. Balance speculative execution against the
+misprediction and rollback costs of misunderstood intent. Synchronize on
+intent before costly or hard-to-reverse work; execute small, low-risk,
+readily reviewable changes without redundant synchronization barriers.
+Respect explicit approval gates. Batch decisions and results into cognitively
+manageable review units.
 
 When we have a dedicated diff-review workflow, whether in a pull request or
 locally, let me review the actual diff after implementation. Do not require
