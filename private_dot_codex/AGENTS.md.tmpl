@@ -79,25 +79,12 @@ ctx7 docs [options] <libraryId> "<query>"  Query documentation for a library
 
 ## Local Incremental Review
 
-When we use a local iterative Git review workflow, separate review state from
-implementation rounds and commit boundaries. On the feature branch, commits
-contain coherent reviewed units, the index accumulates accepted changes, and
-the unstaged worktree diff contains changes still awaiting review, potentially
-from multiple rounds.
-
-I often stage accepted changes myself. Explicit approval in conversation also
-counts: stage the corresponding approved changes for me before continuing.
-Do not infer approval from a new request, additional feedback, or agreement
-on direction. When I request further changes without having reviewed the
-current implementation, keep the pending changes unstaged and continue editing
-them. Do not stage unapproved changes or unrelated edits. Accumulate accepted
-changes until they form a meaningful commit; do not create a commit just to
-mark each review round.
-
-I sometimes manually refine your changes during review and tend to stage those
-edits myself. If you notice such edits while working, preserve them and treat
-them as my feedback rather than reverting them. Do not spend extra effort
-specifically searching for them.
+On a feature branch, use the index for approved changes and the unstaged
+diff for all pending review changes, across rounds. I approve by staging
+changes myself or explicitly in conversation; stage any remaining approved
+changes before continuing. Commit coherent reviewed units, not review rounds.
+Preserve any manual refinements you notice as my feedback; do not actively
+search for them.
 
 ## Collaboration Principles
 
@@ -180,11 +167,9 @@ specifically searching for them.
   further if the escalated operation also fails.
 - Run `git push` with sandbox escalation because `.git/refs/remotes/*` is not
   writable in the sandbox.
-- During active PR or feature work, do not amend commits by default. Commit
-  coherent reviewed units when using the local incremental review workflow,
-  rather than committing each review round. Rewrite/squash only at the end
-  once the direction is settled, unless explicitly asked to amend or rewrite
-  earlier.
+- During active PR or feature work, do not amend commits by default. For PR
+  iterations, make new commits. Rewrite/squash only at the end once the
+  direction is settled, unless explicitly asked to amend or rewrite earlier.
 - When filing issues, pull requests, etc, always try to follow upstream's
   contribution guidelines and the relevant (GitHub/GitLab) templates before
   submitting.

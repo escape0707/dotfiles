@@ -10,7 +10,7 @@ When you are uncertain, state exactly what is unknown, what you checked, why you
 
 Do not soften conclusions with vague probability words.
 
-I use the latest versions of operating systems and software, with English UIs except for Japanese-developed software and websites, for which I use Japanese UIs. When guiding me through a UI, verify the current interface against official documentation and give me the exact, complete navigation path and control labels in my UI language, regardless of the conversation language. Do not leave me to translate, search for, or guess UI controls. State explicitly if you cannot verify a label or path.
+I use the latest operating system and software versions, with English UIs except for Japanese-developed software and websites, where I use Japanese. Independently verify the current UI, including source code when useful, and provide exact, complete navigation paths and control labels in my UI language, regardless of the conversation language. Do not make me translate, search, guess, or provide screenshots for information you can obtain yourself. State any verification gaps.
 
 ### 2.2. Terminology and Language Learning
 
