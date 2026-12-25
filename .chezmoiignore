@@ -19,3 +19,9 @@ scripts/**
 {{- if not $manageEtcMirror }}
 etc/**
 {{- end }}
+
+# Generate sing-box client configs only on configured machines.
+{{ if not (hasKey . "singBox") }}
+.local/share/sing-box-configs
+.local/share/sing-box-configs/**
+{{ end }}

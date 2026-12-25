@@ -1,2 +1,4 @@
 # Vite+ bin (https://viteplus.dev)
-source "/home/jay/.config/vite-plus/env.fish"
+if test -r "$HOME/.config/vite-plus/env.fish"
+    source "$HOME/.config/vite-plus/env.fish"
+end
